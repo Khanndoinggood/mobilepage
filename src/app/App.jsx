@@ -101,7 +101,7 @@ const featuredListings = [
     price: '12,000៛',
     unit: 'kg',
     quantityAvailable: '450',
-    location: 'sihanoukville',
+    location: 'preahSihanouk',
     postedTime: '30m ago',
     seller: { name: 'Nita Phann', role: 'farmer' },
   },

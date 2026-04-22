@@ -43,15 +43,19 @@ export function SearchBar() {
                 className="w-full bg-transparent outline-none py-1 text-foreground"
               />
             </div>
-            {/* Location - Hidden on mobile main bar for clean look */}
             <div className="flex-1 hidden sm:flex items-center gap-2 px-3 py-2 sm:border-r border-border">
               <MapPin className="w-5 h-5 text-green-600 flex-shrink-0" />
               <select className="w-full bg-transparent outline-none py-1 text-foreground appearance-none cursor-pointer">
-                <option>{t('allLocations')}</option>
-                <option>{t('phnomPenh')}</option>
-                <option>{t('siemReap')}</option>
-                <option>{t('battambang')}</option>
-                <option>{t('sihanoukville')}</option>
+                <option value="">{t('allLocations')}</option>
+                {[
+                  'phnomPenh', 'banteayMeanchey', 'battambang', 'kampongCham', 'kampongChhnang',
+                  'kampongSpeu', 'kampongThom', 'kampot', 'kandal', 'kep', 'kohKong', 'kratie',
+                  'mondulkiri', 'oddarMeanchey', 'pailin', 'preahSihanouk', 'preahVihear',
+                  'preyVeng', 'pursat', 'ratanakiri', 'siemReap', 'stungTreng', 'svayRieng',
+                  'takeo', 'tboungKhmum'
+                ].map((loc) => (
+                  <option key={loc} value={loc}>{t(loc)}</option>
+                ))}
               </select>
             </div>
             
@@ -81,11 +85,16 @@ export function SearchBar() {
                   {t('allLocations')}
                 </label>
                 <select className="w-full bg-white/50 border border-border rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-green-500 transition-all appearance-none cursor-pointer">
-                  <option>{t('allLocations')}</option>
-                  <option>{t('phnomPenh')}</option>
-                  <option>{t('siemReap')}</option>
-                  <option>{t('battambang')}</option>
-                  <option>{t('sihanoukville')}</option>
+                  <option value="">{t('allLocations')}</option>
+                  {[
+                    'phnomPenh', 'banteayMeanchey', 'battambang', 'kampongCham', 'kampongChhnang',
+                    'kampongSpeu', 'kampongThom', 'kampot', 'kandal', 'kep', 'kohKong', 'kratie',
+                    'mondulkiri', 'oddarMeanchey', 'pailin', 'preahSihanouk', 'preahVihear',
+                    'preyVeng', 'pursat', 'ratanakiri', 'siemReap', 'stungTreng', 'svayRieng',
+                    'takeo', 'tboungKhmum'
+                  ].map((loc) => (
+                    <option key={loc} value={loc}>{t(loc)}</option>
+                  ))}
                 </select>
               </div>
 
@@ -99,7 +108,7 @@ export function SearchBar() {
                   <option>{t('allRoles')}</option>
                   <option>{t('farmer')}</option>
                   <option>{t('middleman')}</option>
-                  <option>{t('businessOwner')}</option>
+                  <option>{t('buyer')}</option>
                 </select>
               </div>
 
@@ -146,8 +155,8 @@ export function SearchBar() {
                 </label>
                 <select className="w-full bg-white/50 border border-border rounded-lg px-3 py-2 outline-none focus:ring-2 focus:ring-green-500 transition-all appearance-none cursor-pointer">
                   <option>{t('viewAll')}</option>
-                  <option>Last 24 Hours</option>
-                  <option>Last 7 Days</option>
+                  <option>{t('last24Hours')}</option>
+                  <option>{t('last7Days')}</option>
                 </select>
               </div>
             </div>

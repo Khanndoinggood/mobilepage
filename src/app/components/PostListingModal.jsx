@@ -30,7 +30,33 @@ const PRODUCT_DATABASE = [
   { id: 'chili', name: 'Chili', icon: FlameIcon, color: 'text-red-600' },
 ];
 
-const LOCATIONS = ['phnomPenh', 'siemReap', 'battambang', 'sihanoukville'];
+const LOCATIONS = [
+  'phnomPenh',
+  'banteayMeanchey',
+  'battambang',
+  'kampongCham',
+  'kampongChhnang',
+  'kampongSpeu',
+  'kampongThom',
+  'kampot',
+  'kandal',
+  'kep',
+  'kohKong',
+  'kratie',
+  'mondulkiri',
+  'oddarMeanchey',
+  'pailin',
+  'preahSihanouk',
+  'preahVihear',
+  'preyVeng',
+  'pursat',
+  'ratanakiri',
+  'siemReap',
+  'stungTreng',
+  'svayRieng',
+  'takeo',
+  'tboungKhmum'
+];
 
 export function PostListingModal({ isOpen, onClose }) {
   const { t } = useLanguage();
