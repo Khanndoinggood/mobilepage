@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
-import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import * from "react";
+import * from "@radix-ui/react-dropdown-menu";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 
 import { cn } from "./utils";
@@ -64,9 +64,6 @@ function DropdownMenuItem({
   inset,
   variant = "default",
   ...props
-} & {
-  inset?: boolean;
-  variant? | "destructive";
 }) {
   return (
     <DropdownMenuPrimitive.Item
@@ -147,8 +144,6 @@ function DropdownMenuLabel({
   className,
   inset,
   ...props
-} & {
-  inset?: boolean;
 }) {
   return (
     <DropdownMenuPrimitive.Label
@@ -203,8 +198,6 @@ function DropdownMenuSubTrigger({
   inset,
   children,
   ...props
-} & {
-  inset?: boolean;
 }) {
   return (
     <DropdownMenuPrimitive.SubTrigger

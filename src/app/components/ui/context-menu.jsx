@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
-import * as ContextMenuPrimitive from "@radix-ui/react-context-menu";
+import * from "react";
+import * from "@radix-ui/react-context-menu";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 
 import { cn } from "./utils";
@@ -58,8 +58,6 @@ function ContextMenuSubTrigger({
   inset,
   children,
   ...props
-} & {
-  inset?: boolean;
 }) {
   return (
     <ContextMenuPrimitive.SubTrigger
@@ -116,9 +114,6 @@ function ContextMenuItem({
   inset,
   variant = "default",
   ...props
-} & {
-  inset?: boolean;
-  variant? | "destructive";
 }) {
   return (
     <ContextMenuPrimitive.Item
@@ -188,8 +183,6 @@ function ContextMenuLabel({
   className,
   inset,
   ...props
-} & {
-  inset?: boolean;
 }) {
   return (
     <ContextMenuPrimitive.Label

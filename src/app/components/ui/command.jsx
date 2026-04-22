@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
-import { Command as CommandPrimitive } from "cmdk";
+import * from "react";
+import { Command } from "cmdk";
 import { SearchIcon } from "lucide-react";
 
 import { cn } from "./utils";
@@ -34,9 +34,6 @@ function CommandDialog({
   description = "Search for a command to run...",
   children,
   ...props
-} & {
-  title?: string;
-  description?: string;
 }) {
   return (
     <Dialog {...props}>

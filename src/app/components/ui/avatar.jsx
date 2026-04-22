@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
-import * as AvatarPrimitive from "@radix-ui/react-avatar";
+import * from "react";
+import * from "@radix-ui/react-avatar";
 
 import { cn } from "./utils";
 

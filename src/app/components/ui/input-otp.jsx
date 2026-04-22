@@ -1,6 +1,6 @@
 "use client";
 
-import * as React from "react";
+import * from "react";
 import { OTPInput, OTPInputContext } from "input-otp";
 import { MinusIcon } from "lucide-react";
 
@@ -10,8 +10,6 @@ function InputOTP({
   className,
   containerClassName,
   ...props
-} & {
-  containerClassName?: string;
 }) {
   return (
     <OTPInput
@@ -40,8 +38,6 @@ function InputOTPSlot({
   index,
   className,
   ...props
-} & {
-  index: number;
 }) {
   const inputOTPContext = React.useContext(OTPInputContext);
   const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {};

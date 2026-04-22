@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
-import * as MenubarPrimitive from "@radix-ui/react-menubar";
+import * from "react";
+import * from "@radix-ui/react-menubar";
 import { CheckIcon, ChevronRightIcon, CircleIcon } from "lucide-react";
 
 import { cn } from "./utils";
@@ -93,9 +93,6 @@ function MenubarItem({
   inset,
   variant = "default",
   ...props
-} & {
-  inset?: boolean;
-  variant? | "destructive";
 }) {
   return (
     <MenubarPrimitive.Item
@@ -165,8 +162,6 @@ function MenubarLabel({
   className,
   inset,
   ...props
-} & {
-  inset?: boolean;
 }) {
   return (
     <MenubarPrimitive.Label
@@ -221,8 +216,6 @@ function MenubarSubTrigger({
   inset,
   children,
   ...props
-} & {
-  inset?: boolean;
 }) {
   return (
     <MenubarPrimitive.SubTrigger

@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
-import { Drawer as DrawerPrimitive } from "vaul";
+import * from "react";
+import { Drawer } from "vaul";
 
 import { cn } from "./utils";
 

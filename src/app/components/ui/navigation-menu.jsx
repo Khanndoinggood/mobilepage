@@ -1,5 +1,5 @@
-import * as React from "react";
-import * as NavigationMenuPrimitive from "@radix-ui/react-navigation-menu";
+import * from "react";
+import * from "@radix-ui/react-navigation-menu";
 import { cva } from "class-variance-authority";
 import { ChevronDownIcon } from "lucide-react";
 
@@ -10,8 +10,6 @@ function NavigationMenu({
   children,
   viewport = true,
   ...props
-} & {
-  viewport?: boolean;
 }) {
   return (
     <NavigationMenuPrimitive.Root
