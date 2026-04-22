@@ -1,9 +1,11 @@
 import { Search, User, UserPlus, Heart, Plus, Bell, Languages, LayoutDashboard } from 'lucide-react';
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { PostListingModal } from './PostListingModal';
 
 export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [isPostModalOpen, setIsPostModalOpen] = useState(false);
   const { t, language, setLanguage } = useLanguage();
 
   return (
@@ -45,7 +47,10 @@ export function Header() {
               <User className="w-5 h-5" />
               <span>{t('login')}</span>
             </button>
-            <button className="flex items-center gap-2 px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">
+            <button 
+              onClick={() => setIsPostModalOpen(true)}
+              className="flex items-center gap-2 px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md active:scale-95"
+            >
               <Plus className="w-5 h-5" />
               <span>{t('sellProduce')}</span>
             </button>
@@ -65,6 +70,12 @@ export function Header() {
           </div>
         </div>
       </div>
+
+      {/* Smart Posting Modal */}
+      <PostListingModal 
+        isOpen={isPostModalOpen} 
+        onClose={() => setIsPostModalOpen(false)} 
+      />
     </header>
   );
 }
