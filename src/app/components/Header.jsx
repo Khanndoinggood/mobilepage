@@ -1,5 +1,6 @@
 import { Search, User, UserPlus, Heart, Plus, Bell, Languages, LayoutDashboard } from 'lucide-react';
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { useLanguage } from '../context/LanguageContext';
 import { PostListingModal } from './PostListingModal';
 
@@ -9,12 +10,12 @@ export function Header() {
   const { t, language, setLanguage } = useLanguage();
 
   return (
-    <header className="bg-white border-b border-border sticky top-0 z-50">
+    <header className="bg-white border-b border-border sticky top-0 z-50 font-battambang">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-8">
             <div className="flex items-center">
-              <h1 className="text-green-600 font-battambang">BaiTorng</h1>
+              <Link to="/" className="text-green-600 font-battambang font-black text-2xl">BaiTorng</Link>
             </div>
           </div>
 
@@ -37,16 +38,16 @@ export function Header() {
 
             <button className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
               <LayoutDashboard className="w-5 h-5" />
-              <span>{t('dashboard')}</span>
+              <span className="font-bold">{t('dashboard')}</span>
             </button>
-            <button className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
+            <Link to="/register" className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
               <UserPlus className="w-5 h-5" />
-              <span>{t('register')}</span>
-            </button>
-            <button className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
+              <span className="font-bold">{t('register')}</span>
+            </Link>
+            <Link to="/login" className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
               <User className="w-5 h-5" />
-              <span>{t('login')}</span>
-            </button>
+              <span className="font-bold">{t('login')}</span>
+            </Link>
             <button 
               onClick={() => setIsPostModalOpen(true)}
               className="flex items-center gap-2 px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md active:scale-95"
