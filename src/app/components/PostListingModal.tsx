@@ -1,4 +1,4 @@
-import { X, Check, Search, Package, MapPin, Clock, ArrowRight, Handshake, Leaf, Banana, Grape, Apple, Carrot as CarrotIcon, Wheat, Cherry, Coffee } from 'lucide-react';
+import { X, Check, Search, Package, MapPin, Clock, ArrowRight, Handshake, Leaf, Banana, Grape, Apple, Carrot as CarrotIcon, Wheat, Cherry, Coffee, Plus } from 'lucide-react';
 import { useState, useEffect, useMemo } from 'react';
 import { translations } from '../lib/translations';
 import { useLanguage } from '../context/LanguageContext';
@@ -42,12 +42,30 @@ const LOCATIONS = ['phnomPenh', 'siemReap', 'battambang', 'sihanoukville'];
 export function PostListingModal({ isOpen, onClose }: PostListingModalProps) {
   const { t } = useLanguage();
   const [selectedProduct, setSelectedProduct] = useState<string | null>(null);
+  const [imagePreviews, setImagePreviews] = useState<string[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [variety, setVariety] = useState('');
   const [price, setPrice] = useState('');
   const [quantity, setQuantity] = useState('');
   const [description, setDescription] = useState('');
   const [location, setLocation] = useState('phnomPenh');
+  const [listingType, setListingType] = useState<'supply' | 'demand'>('supply');
+
+  // Handle image upload and preview (Multiple)
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreviews(prev => [...prev, reader.result as string]);
+      };
+      reader.readAsDataURL(file);
+    });
+  };
+
+  const removeImage = (index: number) => {
+    setImagePreviews(prev => prev.filter((_, i) => i !== index));
+  };
 
   // Universal Filter: Search results across ALL languages
   const searchResults = useMemo(() => {
@@ -72,22 +90,6 @@ export function PostListingModal({ isOpen, onClose }: PostListingModalProps) {
 
   if (!isOpen) return null;
 
-  const mockImageData: Record<string, string> = {
-    orange: 'https://images.unsplash.com/photo-1547514701-42782101795e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    banana: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    mango: 'https://images.unsplash.com/photo-1553279768-865429fa0078?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    durian: 'https://images.unsplash.com/photo-1548329818-bc11433c7521?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    tomato: 'https://images.unsplash.com/photo-1518977676601-b53f02ac6d31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    carrot: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    rice: 'https://images.unsplash.com/photo-1586201375761-828650f5757d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    garlic: 'https://images.unsplash.com/photo-1540148426945-6cf22a6b2383?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    ginger: 'https://images.unsplash.com/photo-1599599810769-bcde5a160d32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    corn: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    potato: 'https://images.unsplash.com/photo-1518977676601-b53f02ac6d31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    chili: 'https://images.unsplash.com/photo-1588252398115-12588147cdd5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-    pepper: 'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
-  };
-
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
       {/* Backdrop */}
@@ -101,16 +103,36 @@ export function PostListingModal({ isOpen, onClose }: PostListingModalProps) {
         
         {/* Left Side: Form */}
         <div className="flex-1 p-6 sm:p-10 border-b md:border-b-0 md:border-r border-gray-100 flex flex-col h-full max-h-[85vh] overflow-y-auto custom-scrollbar">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-bold text-gray-900 border-l-4 border-green-600 pl-4">
-              {t('postListing')}
-            </h2>
-            <button 
-              onClick={onClose}
-              className="p-2 hover:bg-gray-100 rounded-full transition-colors order-last md:hidden"
-            >
-              <X className="w-6 h-6" />
-            </button>
+          <div className="flex flex-col gap-6 mb-8">
+            <div className="flex items-center justify-between">
+              <h2 className="text-3xl font-dangrek text-gray-900 border-l-4 border-green-600 pl-4">
+                {listingType === 'supply' ? t('postListing') : t('iWantToBuy')}
+              </h2>
+              <button 
+                onClick={onClose}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors order-last md:hidden"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Sell/Buy Toggle */}
+            <div className="flex p-1 bg-gray-100 rounded-2xl w-full max-w-sm">
+              <button
+                onClick={() => setListingType('supply')}
+                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition-all ${listingType === 'supply' ? 'bg-white text-green-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              >
+                <Leaf className="w-4 h-4" />
+                {t('iWantToSell')}
+              </button>
+              <button
+                onClick={() => setListingType('demand')}
+                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition-all ${listingType === 'demand' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+              >
+                <Handshake className="w-4 h-4" />
+                {t('iWantToBuy')}
+              </button>
+            </div>
           </div>
 
           <div className="space-y-8">
@@ -189,10 +211,52 @@ export function PostListingModal({ isOpen, onClose }: PostListingModalProps) {
               )}
             </div>
 
-            {/* Step 2: Variety & Detail */}
+            {/* Step 2: Add Photo Gallery */}
+            <div className="space-y-4">
+              <label className="text-sm font-bold text-gray-400 uppercase tracking-wider">
+                2. {t('addPhoto')}
+              </label>
+              
+              <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                {/* Thumbnails */}
+                {imagePreviews.map((preview, index) => (
+                  <div key={index} className="relative aspect-square rounded-2xl overflow-hidden border border-gray-100 group/thumb shadow-sm animate-in zoom-in duration-300">
+                    <img src={preview} alt={`Upload ${index}`} className="w-full h-full object-cover" />
+                    <button 
+                      onClick={() => removeImage(index)}
+                      className="absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover/thumb:opacity-100 transition-opacity shadow-lg active:scale-90"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                    {index === 0 && (
+                      <div className="absolute bottom-0 inset-x-0 bg-green-600/80 text-white text-[8px] font-bold uppercase py-1 text-center">
+                        Cover Image
+                      </div>
+                    )}
+                  </div>
+                ))}
+
+                {/* Upload Trigger */}
+                <div className="relative aspect-square group/upload">
+                  <input
+                    type="file"
+                    accept="image/*"
+                    multiple
+                    onChange={handleImageChange}
+                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                  />
+                  <div className="w-full h-full border-2 border-dashed border-gray-200 bg-gray-50 rounded-2xl flex flex-col items-center justify-center hover:border-green-500 hover:bg-green-50 transition-all group-hover/upload:scale-[1.02]">
+                    <Plus className="w-5 h-5 text-gray-400 group-hover/upload:text-green-600 mb-1" />
+                    <span className="text-[9px] font-bold text-gray-400 group-hover/upload:text-green-600">{t('addPhoto')}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Step 3: Variety & Detail */}
             <div className="space-y-3">
               <label className="text-sm font-bold text-gray-400 uppercase tracking-wider flex items-center gap-2">
-                2. {t('varietyLabel')}
+                3. {t('varietyLabel')}
                 <span className="text-[10px] bg-green-100 text-green-700 px-2 py-0.5 rounded-full lowercase italic font-normal">the "clean title" part</span>
               </label>
               <input
@@ -205,23 +269,26 @@ export function PostListingModal({ isOpen, onClose }: PostListingModalProps) {
               />
             </div>
 
-            {/* Step 3: Logistics */}
+            {/* Step 4: Logistics */}
             <div className="grid grid-cols-2 gap-6">
               <div className="space-y-3">
-                <label className="text-sm font-bold text-gray-400 uppercase tracking-wider">3. {t('priceLabel')}</label>
+                <label className="text-sm font-bold text-gray-400 uppercase tracking-wider flex items-center justify-between">
+                  4. {listingType === 'supply' ? t('priceLabel') : t('buyingPrice')}
+                  <span className="text-[9px] font-normal lowercase opacity-70">({t('optional')})</span>
+                </label>
                 <div className="relative">
                   <input
                     type="number"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    placeholder="0"
-                    className="w-full bg-gray-50/50 border border-border rounded-xl pl-4 pr-10 py-3 outline-none focus:ring-2 focus:ring-green-500 transition-all font-bold text-green-600"
+                    placeholder={t('negotiable')}
+                    className={`w-full bg-gray-50/50 border border-border rounded-xl pl-4 pr-10 py-3 outline-none focus:ring-2 ${listingType === 'demand' ? 'focus:ring-indigo-500 text-indigo-600' : 'focus:ring-green-500 text-green-600'} transition-all font-bold`}
                   />
                   <span className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 font-bold">៛</span>
                 </div>
               </div>
               <div className="space-y-3">
-                <label className="text-sm font-bold text-gray-400 uppercase tracking-wider">4. {t('quantityLabel')}</label>
+                <label className="text-sm font-bold text-gray-400 uppercase tracking-wider">5. {t('quantityLabel')}</label>
                 <div className="relative">
                   <input
                     type="number"
@@ -236,7 +303,7 @@ export function PostListingModal({ isOpen, onClose }: PostListingModalProps) {
             </div>
 
             <div className="space-y-3">
-              <label className="text-sm font-bold text-gray-400 uppercase tracking-wider">5. {t('locationLabel')}</label>
+              <label className="text-sm font-bold text-gray-400 uppercase tracking-wider">6. {t('locationLabel')}</label>
               <select 
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
@@ -249,7 +316,7 @@ export function PostListingModal({ isOpen, onClose }: PostListingModalProps) {
             </div>
 
             <div className="space-y-3">
-              <label className="text-sm font-bold text-gray-400 uppercase tracking-wider">6. {t('descriptionLabel')}</label>
+              <label className="text-sm font-bold text-gray-400 uppercase tracking-wider">7. {t('descriptionLabel')}</label>
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -259,8 +326,8 @@ export function PostListingModal({ isOpen, onClose }: PostListingModalProps) {
               />
             </div>
 
-            <button className="w-full py-4 bg-green-600 hover:bg-green-700 text-white rounded-2xl font-extrabold text-lg transition-all shadow-xl shadow-green-600/20 active:scale-[0.98] mt-4 flex items-center justify-center gap-3">
-              {t('publish')}
+            <button className={`w-full py-4 ${listingType === 'demand' ? 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-600/20' : 'bg-green-600 hover:bg-green-700 shadow-green-600/20'} text-white rounded-2xl font-extrabold text-lg transition-all shadow-xl active:scale-[0.98] mt-4 flex items-center justify-center gap-3`}>
+              {listingType === 'supply' ? t('publish') : t('postDemand')}
               <ArrowRight className="w-5 h-5" />
             </button>
           </div>
@@ -287,16 +354,17 @@ export function PostListingModal({ isOpen, onClose }: PostListingModalProps) {
             
             <div className="max-w-[320px] mx-auto perspective-1000 transform scale-90 sm:scale-100">
               <ListingCard 
-                image={selectedProduct ? mockImageData[selectedProduct] : 'https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080'}
+                image={imagePreviews[0] || ''}
                 category={selectedProduct || 'other'}
                 variety={variety || '...'}
-                price={(Number(price) || 0).toLocaleString()}
+                price={price ? (Number(price) || 0).toLocaleString() : ''}
                 unit="kg"
                 quantityAvailable={(Number(quantity) || 0).toLocaleString()}
                 location={location}
                 postedTime="Just now"
                 seller={{ name: 'You', role: 'farmer' }}
                 featured={true}
+                type={listingType}
               />
             </div>
           </div>

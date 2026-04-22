@@ -105,6 +105,32 @@ const featuredListings = [
     postedTime: '30m ago',
     seller: { name: 'Nita Phann', role: 'farmer' },
   },
+  {
+    id: 9,
+    image: '',
+    category: 'rice',
+    variety: 'Looking for 5 Tons',
+    price: '3,200',
+    unit: 'kg',
+    quantityAvailable: '5,000',
+    location: 'battambang',
+    postedTime: '15m ago',
+    seller: { name: 'Sopheak Tran', role: 'buyer' },
+    type: 'demand',
+  },
+  {
+    id: 10,
+    image: '',
+    category: 'mango',
+    variety: 'Export Grade Needed',
+    price: '',
+    unit: 'kg',
+    quantityAvailable: '2,000',
+    location: 'siemReap',
+    postedTime: '1h ago',
+    seller: { name: 'Vichea Long', role: 'middleman' },
+    type: 'demand',
+  },
 ];
 
 export default function App() {
@@ -117,24 +143,24 @@ export default function App() {
       <CategoryNav />
       <MobileBottomNav />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 font-battambang">
+      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 font-battambang">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold">{t('featuredProducts')}</h2>
-          <a href="#" className="text-green-600 hover:underline">{t('viewAll')}</a>
+          <h2 className="text-3xl font-dangrek text-gray-900">{t('featuredProducts')}</h2>
+          <a href="#" className="text-green-600 hover:underline font-bold text-sm">{t('viewAll')}</a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {featuredListings.map((listing) => (
             <ListingCard key={listing.id} {...listing} />
           ))}
         </div>
 
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold">{t('freshArrivals')}</h2>
-          <a href="#" className="text-green-600 hover:underline">{t('viewAll')}</a>
+          <h2 className="text-3xl font-dangrek text-gray-900">{t('freshArrivals')}</h2>
+          <a href="#" className="text-green-600 hover:underline font-bold text-sm">{t('viewAll')}</a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {featuredListings.slice(0, 4).map((listing) => (
             <ListingCard key={`recent-${listing.id}`} {...listing} featured={false} />
           ))}
