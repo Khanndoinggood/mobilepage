@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import heroBg from '../../assets/hero-bg.png';
 
-const RielIcon = ({ className }: { className?: string }) => (
+const RielIcon = ({ className }) => (
   <span className={`inline-flex items-center justify-center font-bold leading-none ${className}`} style={{ fontSize: '1.1em' }}>
     ៛
   </span>

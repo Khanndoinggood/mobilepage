@@ -1,6 +1,3 @@
-
-export type Language = 'kh' | 'en';
-
 export const translations = {
   kh: {
     home: 'ទំព័រដើម',
@@ -72,6 +69,7 @@ export const translations = {
     categoryLabel: 'ប្រភេទក្រុម',
     selectProduct: 'ជ្រើសរើសប្រភេទកសិផល',
     varietyLabel: 'ប្រភេទពូជ ឬ ព័ត៌មានលម្អិត',
+    varietyPlaceholder: 'ឧទាហរណ៍៖ ផ្ការំដួល, លេខ ១...',
     priceLabel: 'តម្លៃ (៛)',
     quantityLabel: 'បរិមាណ (គីឡូក្រាម)',
     descriptionLabel: 'ការពិពណ៌នាបន្ថែម',
@@ -80,6 +78,7 @@ export const translations = {
     uploadHint: 'ចុចទីនេះដើម្បីបង្ហោះរូបភាព',
     changePhoto: 'ប្តូររូបភាព',
     publish: 'បង្ហោះលក់ឥឡូវនេះ',
+    postDemand: 'ស្វែងរកទិញឥឡូវនេះ',
     orange: 'ក្រូច',
     banana: 'ចេក',
     mango: 'ស្វាយ',
@@ -170,6 +169,7 @@ export const translations = {
     categoryLabel: 'Category',
     selectProduct: 'Select Base Product',
     varietyLabel: 'Variety / Specific Detail',
+    varietyPlaceholder: 'e.g. Phka Rumduol, Grade 1...',
     priceLabel: 'Price (៛)',
     quantityLabel: 'Quantity (kg)',
     descriptionLabel: 'Long Description',
@@ -178,6 +178,7 @@ export const translations = {
     uploadHint: 'Tap here to upload a photo',
     changePhoto: 'Change Photo',
     publish: 'Publish Listing',
+    postDemand: 'Post Buy Request',
     orange: 'Orange',
     banana: 'Banana',
     mango: 'Mango',

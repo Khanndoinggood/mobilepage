@@ -27,7 +27,7 @@ export function CategoryNav() {
               <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full ${category.color} flex items-center justify-center group-hover:scale-110 transition-transform`}>
                 <category.icon className="w-6 h-6 sm:w-7 sm:h-7" />
               </div>
-              <span className="text-xs sm:text-sm text-center">{t(category.key as any)}</span>
+              <span className="text-xs sm:text-sm text-center">{t(category.key)}</span>
             </button>
           ))}
         </div>
