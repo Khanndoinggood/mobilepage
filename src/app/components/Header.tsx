@@ -1,7 +1,6 @@
-import { Search, User, Heart, Plus, Bell, Languages } from 'lucide-react';
+import { Search, User, UserPlus, Heart, Plus, Bell, Languages, LayoutDashboard } from 'lucide-react';
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import logo from '../../assets/logo.svg';
 
 export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -13,13 +12,8 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-8">
             <div className="flex items-center">
-              <img src={logo} alt="BaiTorng Logo" className="h-10 w-auto object-contain" />
+              <h1 className="text-green-600 font-battambang">BaiTorng</h1>
             </div>
-
-            <nav className="hidden lg:flex items-center gap-6">
-              <a href="#" className="text-foreground hover:text-green-600 transition-colors">{t('home')}</a>
-              <a href="#" className="text-foreground hover:text-green-600 transition-colors">{t('allProducts')}</a>
-            </nav>
           </div>
 
           <div className="hidden lg:flex items-center gap-4">
@@ -40,8 +34,12 @@ export function Header() {
             </div>
 
             <button className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
-              <Heart className="w-5 h-5" />
-              <span>{t('favorites')}</span>
+              <LayoutDashboard className="w-5 h-5" />
+              <span>{t('dashboard')}</span>
+            </button>
+            <button className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
+              <UserPlus className="w-5 h-5" />
+              <span>{t('register')}</span>
             </button>
             <button className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
               <User className="w-5 h-5" />

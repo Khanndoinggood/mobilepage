@@ -1,4 +1,4 @@
-import { Leaf, Apple, Carrot, Salad, Grape, Milk, Egg, Award } from 'lucide-react';
+import { Leaf, Apple, Carrot, Salad, Grape, Wheat, Award, MoreHorizontal } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
 const categories = [
@@ -7,9 +7,9 @@ const categories = [
   { name: 'Root Vegetables', key: 'rootVegetables', icon: Carrot, color: 'bg-orange-100 text-orange-600' },
   { name: 'Salads', key: 'salads', icon: Salad, color: 'bg-lime-100 text-lime-600' },
   { name: 'Berries', key: 'berries', icon: Grape, color: 'bg-purple-100 text-purple-600' },
-  { name: 'Dairy', key: 'dairy', icon: Milk, color: 'bg-blue-100 text-blue-600' },
-  { name: 'Eggs', key: 'eggs', icon: Egg, color: 'bg-yellow-100 text-yellow-600' },
+  { name: 'Rice', key: 'rice', icon: Wheat, color: 'bg-amber-100 text-amber-600' },
   { name: 'Organic', key: 'organic', icon: Award, color: 'bg-emerald-100 text-emerald-600' },
+  { name: 'Other', key: 'other', icon: MoreHorizontal, color: 'bg-gray-100 text-gray-600' },
 ];
 
 export function CategoryNav() {
