@@ -12,7 +12,9 @@ export function Header({ onOpenPostModal }) {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-8">
             <div className="flex items-center">
-              <Link to="/" className="text-green-600 font-heading font-black text-2xl">BaiTorng</Link>
+              <Link to="/">
+                <img src="/Logo.svg" alt="BaiTorng" className="h-8 w-auto" />
+              </Link>
             </div>
           </div>
 
