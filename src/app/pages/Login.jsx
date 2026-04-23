@@ -1,16 +1,22 @@
-import { useState } from 'react';
-import { useNavigate, Link } from 'react-router';
-import { Lock, Mail, Facebook, Chrome as Google, Leaf, ArrowLeft } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
-import { Header } from '../components/Header';
-import { Footer } from '../components/Footer';
-import { PostListingModal } from '../components/PostListingModal';
+import { useState } from "react";
+import { Link } from "react-router";
+import {
+  Lock,
+  Mail,
+  Facebook,
+  Chrome as Google,
+  Leaf,
+  ArrowLeft,
+} from "lucide-react";
+import { useLanguage } from "../context/LanguageContext";
+import { Header } from "../components/Header";
+import { Footer } from "../components/Footer";
+import { PostListingModal } from "../components/PostListingModal";
 
 export function Login() {
   const { t } = useLanguage();
-  const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [isPostModalOpen, setIsPostModalOpen] = useState(false);
 
   return (
@@ -18,14 +24,14 @@ export function Login() {
       <div className="hidden sm:block">
         <Header onOpenPostModal={() => setIsPostModalOpen(true)} />
       </div>
-      
+
       {/* Main Content Area */}
       <div className="flex-1 relative flex items-center justify-center sm:p-4 overflow-hidden">
         {/* Brand-Inspired Background */}
         <div className="absolute inset-0 bg-gray-50 hidden sm:block">
-          <img 
-            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=2000" 
-            className="w-full h-full object-cover opacity-20" 
+          <img
+            src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=2000"
+            className="w-full h-full object-cover opacity-20"
             alt="Agriculture background"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-gray-50/50 via-gray-50/80 to-gray-50"></div>
@@ -33,12 +39,14 @@ export function Login() {
 
         <div className="w-full sm:max-w-lg relative z-10 sm:py-12">
           <div className="bg-white sm:bg-white/70 sm:backdrop-blur-xl sm:rounded-[2.5rem] p-6 sm:p-10 sm:shadow-2xl sm:shadow-green-900/10 sm:border sm:border-white/50 relative overflow-hidden h-screen sm:h-auto overflow-y-auto">
-            
             {/* Back to Home Navigation - Mobile Only */}
             <div className="sm:hidden mb-8">
-              <Link to="/" className="inline-flex items-center gap-2 text-gray-500 font-bold hover:text-green-600 transition-colors">
+              <Link
+                to="/"
+                className="inline-flex items-center gap-2 text-gray-500 font-bold hover:text-green-600 transition-colors"
+              >
                 <ArrowLeft className="w-5 h-5" />
-                <span className="designer-footer-text">{t('home')}</span>
+                <span className="designer-footer-text">{t("home")}</span>
               </Link>
             </div>
             {/* Subtle Accent pattern */}
@@ -48,17 +56,21 @@ export function Login() {
               <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6 border-2 border-green-100 shadow-inner">
                 <Leaf className="w-10 h-10 text-green-600" />
               </div>
-              <h2 className="designer-heading text-gray-900 leading-none mb-1">{t('login')}</h2>
+              <h2 className="designer-heading text-gray-900 leading-none mb-1">
+                {t("login")}
+              </h2>
               <div className="w-8 h-1 bg-green-500 mx-auto rounded-full mt-4 opacity-50"></div>
             </div>
 
             <form className="space-y-6">
               <div className="space-y-2">
-                <label className="designer-label text-gray-400 pl-1">{t('phone_or_email')}</label>
+                <label className="designer-label text-gray-400 pl-1">
+                  {t("phone_or_email")}
+                </label>
                 <div className="relative group">
                   <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-300 group-focus-within:text-green-500 transition-colors" />
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="012... or name@example.com"
@@ -69,13 +81,20 @@ export function Login() {
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between pl-1">
-                  <label className="designer-label text-gray-400 pl-1">{t('password')}</label>
-                  <a href="#" className="designer-footer-text text-green-600 hover:underline">{t('forgot_password')}</a>
+                  <label className="designer-label text-gray-400 pl-1">
+                    {t("password")}
+                  </label>
+                  <a
+                    href="#"
+                    className="designer-footer-text text-green-600 hover:underline"
+                  >
+                    {t("forgot_password")}
+                  </a>
                 </div>
                 <div className="relative group">
                   <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-300 group-focus-within:text-green-500 transition-colors" />
-                  <input 
-                    type="password" 
+                  <input
+                    type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
@@ -85,14 +104,20 @@ export function Login() {
               </div>
 
               <button className="w-full bg-green-600 hover:bg-green-700 text-white font-black py-5 rounded-2xl shadow-xl shadow-green-900/20 transition-all active:scale-[0.98] text-xl flex items-center justify-center gap-2 group">
-                <span className="tracking-tight">{t('login')}</span>
+                <span className="tracking-tight">{t("login")}</span>
               </button>
             </form>
 
             <div className="mt-10">
               <div className="relative mb-8">
-                <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-gray-100"></div></div>
-                <div className="relative flex justify-center text-xs uppercase"><span className="bg-white/80 px-4 text-gray-400 font-black tracking-widest">{t('or_continue_with')}</span></div>
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-gray-100"></div>
+                </div>
+                <div className="relative flex justify-center text-xs uppercase">
+                  <span className="bg-white/80 px-4 text-gray-400 font-black tracking-widest">
+                    {t("or_continue_with")}
+                  </span>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
@@ -108,9 +133,14 @@ export function Login() {
             </div>
 
             <p className="mt-12 text-center text-sm text-gray-500 font-medium">
-              <span className="designer-footer-text text-gray-400">{t('no_account')} </span>
-              <Link to="/register" className="designer-footer-text text-green-600 hover:underline ml-1">
-                {t('register')}
+              <span className="designer-footer-text text-gray-400">
+                {t("no_account")}{" "}
+              </span>
+              <Link
+                to="/register"
+                className="designer-footer-text text-green-600 hover:underline ml-1"
+              >
+                {t("register")}
               </Link>
             </p>
           </div>
@@ -120,9 +150,9 @@ export function Login() {
         <Footer />
       </div>
 
-      <PostListingModal 
-        isOpen={isPostModalOpen} 
-        onClose={() => setIsPostModalOpen(false)} 
+      <PostListingModal
+        isOpen={isPostModalOpen}
+        onClose={() => setIsPostModalOpen(false)}
       />
     </div>
   );

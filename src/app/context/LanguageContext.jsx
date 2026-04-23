@@ -1,10 +1,15 @@
-import React, { createContext, useContext, useState } from 'react';
-import { translations } from '../lib/translations';
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { translations } from "../lib/translations";
 
 const LanguageContext = createContext(undefined);
 
 export function LanguageProvider({ children }) {
-  const [language, setLanguage] = useState('kh');
+  const [language, setLanguage] = useState("kh");
+  const htmlLang = language === "en" ? "en" : "km";
+
+  useEffect(() => {
+    document.documentElement.lang = htmlLang;
+  }, [htmlLang]);
 
   const t = (key) => {
     return translations[language][key] || key;
@@ -20,7 +25,7 @@ export function LanguageProvider({ children }) {
 export function useLanguage() {
   const context = useContext(LanguageContext);
   if (context === undefined) {
-    throw new Error('useLanguage must be used within a LanguageProvider');
+    throw new Error("useLanguage must be used within a LanguageProvider");
   }
   return context;
 }
