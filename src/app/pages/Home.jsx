@@ -1,12 +1,15 @@
+import { useState } from 'react';
 import { Header } from '../components/Header';
 import { SearchBar } from '../components/SearchBar';
 import { CategoryNav } from '../components/CategoryNav';
 import { ListingCard } from '../components/ListingCard';
 import { Footer } from '../components/Footer';
 import { MobileBottomNav } from '../components/MobileBottomNav';
+import { PostListingModal } from '../components/PostListingModal';
 import { useLanguage } from '../context/LanguageContext';
 
 const featuredListings = [
+// ... (rest of the array stays the same)
   {
     id: 1,
     image: 'https://images.unsplash.com/photo-1609869882537-6a860e45a0d6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080',
@@ -135,17 +138,18 @@ const featuredListings = [
 
 export function Home() {
   const { t } = useLanguage();
+  const [isPostModalOpen, setIsPostModalOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-gray-50 pb-20 lg:pb-0">
-      <Header />
+      <Header onOpenPostModal={() => setIsPostModalOpen(true)} />
       <SearchBar />
       <CategoryNav />
-      <MobileBottomNav />
+      <MobileBottomNav onOpenPostModal={() => setIsPostModalOpen(true)} />
 
       <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 font-battambang">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-3xl font-dangrek text-gray-900">{t('featuredProducts')}</h2>
+          <h2 className="text-2xl sm:text-3xl font-dangrek text-gray-900">{t('featuredProducts')}</h2>
           <a href="#" className="text-green-600 hover:underline font-bold text-sm">{t('viewAll')}</a>
         </div>
 
@@ -156,7 +160,7 @@ export function Home() {
         </div>
 
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-3xl font-dangrek text-gray-900">{t('freshArrivals')}</h2>
+          <h2 className="text-2xl sm:text-3xl font-dangrek text-gray-900">{t('freshArrivals')}</h2>
           <a href="#" className="text-green-600 hover:underline font-bold text-sm">{t('viewAll')}</a>
         </div>
 
@@ -168,6 +172,12 @@ export function Home() {
       </main>
 
       <Footer />
+
+      {/* Unified Posting Modal for both Desktop and Mobile */}
+      <PostListingModal 
+        isOpen={isPostModalOpen} 
+        onClose={() => setIsPostModalOpen(false)} 
+      />
     </div>
   );
 }

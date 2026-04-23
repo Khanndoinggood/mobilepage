@@ -28,22 +28,24 @@ export function SearchBar() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-white text-4xl sm:text-5xl font-dangrek text-center mb-8 drop-shadow-lg leading-tight">
+        <h2 className="text-white text-3xl sm:text-5xl font-dangrek text-center mb-8 drop-shadow-lg leading-tight px-4">
           {t('heroTitle')}
         </h2>
         
         <div className="space-y-4">
-          {/* Main Search Bar */}
-          <div className="flex flex-col sm:flex-row gap-3 bg-white/95 backdrop-blur-sm rounded-xl p-3 shadow-2xl transition-all duration-300">
-            <div className="flex-1 flex items-center gap-2 px-3 py-2 sm:border-r border-border">
+          {/* Main Search Bar - Now unified on a single line for mobile */}
+          <div className="flex items-center gap-1.5 sm:gap-3 bg-white/95 backdrop-blur-md rounded-2xl p-1.5 sm:p-3 shadow-2xl transition-all duration-300 border border-white/20">
+            <div className="flex-1 flex items-center gap-2 px-3 py-2.5 sm:border-r border-gray-100">
               <Search className="w-5 h-5 text-green-600 flex-shrink-0" />
               <input
                 type="text"
                 placeholder={t('searchPlaceholder')}
-                className="w-full bg-transparent outline-none py-1 text-foreground"
+                className="w-full bg-transparent outline-none py-1 text-sm sm:text-base text-foreground placeholder:text-gray-400"
               />
             </div>
-            <div className="flex-1 hidden sm:flex items-center gap-2 px-3 py-2 sm:border-r border-border">
+            
+            {/* Location hidden inside main bar on mobile to keep it one-line */}
+            <div className="hidden lg:flex flex-1 items-center gap-2 px-3 py-2 border-r border-gray-100">
               <MapPin className="w-5 h-5 text-green-600 flex-shrink-0" />
               <select className="w-full bg-transparent outline-none py-1 text-foreground appearance-none cursor-pointer">
                 <option value="">{t('allLocations')}</option>
@@ -59,18 +61,19 @@ export function SearchBar() {
               </select>
             </div>
             
-            <div className="flex gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 pr-1 sm:pr-0">
               <button 
                 onClick={() => setShowFilters(!showFilters)}
-                className={`p-3 rounded-lg border transition-all flex items-center gap-2 ${showFilters ? 'bg-green-50 border-green-200 text-green-700' : 'bg-white border-border text-foreground hover:bg-gray-50'}`}
+                className={`w-10 h-10 sm:w-auto sm:px-4 sm:h-12 rounded-xl border transition-all flex items-center justify-center gap-2 ${showFilters ? 'bg-green-50 border-green-200 text-green-700' : 'bg-gray-50 border-gray-100 text-gray-500 hover:bg-gray-100'}`}
                 title={t('filters')}
               >
                 <SlidersHorizontal className="w-5 h-5" />
-                <span className="hidden md:inline font-medium">{t('filters')}</span>
-                {showFilters ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                <span className="hidden lg:inline font-bold text-sm">{t('filters')}</span>
               </button>
-              <button className="px-8 py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-700 transition-all active:scale-95 shadow-md whitespace-nowrap">
-                {t('search')}
+              
+              <button className="w-10 h-10 sm:w-auto sm:px-8 sm:h-12 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-all active:scale-95 shadow-lg flex items-center justify-center shrink-0">
+                <Search className="w-5 h-5 lg:hidden" />
+                <span className="hidden lg:inline font-bold">{t('search')}</span>
               </button>
             </div>
           </div>

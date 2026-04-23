@@ -17,12 +17,12 @@ export function CategoryNav() {
 
   return (
     <div className="bg-white border-b border-border">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 overflow-hidden">
+        <div className="flex sm:grid sm:grid-cols-4 lg:grid-cols-8 gap-2 sm:gap-4 overflow-x-auto no-scrollbar scroll-smooth">
           {categories.map((category) => (
             <button
               key={category.name}
-              className="flex flex-col items-center gap-2 p-3 sm:p-4 rounded-lg hover:bg-accent transition-colors group"
+              className="flex-shrink-0 flex flex-col items-center gap-1 sm:gap-2 p-2 sm:p-4 rounded-lg hover:bg-accent transition-colors group min-w-[85px] sm:min-w-0"
             >
               <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-full ${category.color} flex items-center justify-center group-hover:scale-110 transition-transform`}>
                 <category.icon className="w-6 h-6 sm:w-7 sm:h-7" />

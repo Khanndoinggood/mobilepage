@@ -1,12 +1,9 @@
-import { Search, User, UserPlus, Heart, Plus, Bell, Languages, LayoutDashboard } from 'lucide-react';
+import { Search, User, UserPlus, Heart, Plus, Bell, Globe, LayoutDashboard } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useLanguage } from '../context/LanguageContext';
-import { PostListingModal } from './PostListingModal';
 
-export function Header() {
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [isPostModalOpen, setIsPostModalOpen] = useState(false);
+export function Header({ onOpenPostModal }) {
   const { t, language, setLanguage } = useLanguage();
 
   return (
@@ -36,47 +33,38 @@ export function Header() {
               </button>
             </div>
 
-            <button className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
+            <button className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors tracking-tight">
               <LayoutDashboard className="w-5 h-5" />
               <span className="font-bold">{t('dashboard')}</span>
             </button>
-            <Link to="/register" className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
+            <Link to="/register" className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors tracking-tight">
               <UserPlus className="w-5 h-5" />
               <span className="font-bold">{t('register')}</span>
             </Link>
-            <Link to="/login" className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors">
+            <Link to="/login" className="flex items-center gap-2 px-4 py-2 text-foreground hover:text-green-600 transition-colors tracking-tight">
               <User className="w-5 h-5" />
               <span className="font-bold">{t('login')}</span>
             </Link>
             <button 
-              onClick={() => setIsPostModalOpen(true)}
+              onClick={onOpenPostModal}
               className="flex items-center gap-2 px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-md active:scale-95"
             >
               <Plus className="w-5 h-5" />
-              <span>{t('sellProduce')}</span>
+              <span className="font-bold">{t('sellProduce')}</span>
             </button>
           </div>
 
           <div className="lg:hidden flex items-center gap-3">
              <button
               onClick={() => setLanguage(language === 'kh' ? 'en' : 'kh')}
-              className="p-2 text-foreground hover:text-green-600"
+              className="p-2 text-foreground hover:text-green-600 bg-gray-50 rounded-full transition-all active:scale-95 border border-gray-100 shadow-sm"
+              title={language === 'kh' ? 'Switch to English' : 'ប្តូរទៅភាសាខ្មែរ'}
             >
-              <Languages className="w-6 h-6" />
-            </button>
-            <button className="p-2 relative">
-              <Bell className="w-6 h-6" />
-              <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+              <Globe className="w-6 h-6" />
             </button>
           </div>
         </div>
       </div>
-
-      {/* Smart Posting Modal */}
-      <PostListingModal 
-        isOpen={isPostModalOpen} 
-        onClose={() => setIsPostModalOpen(false)} 
-      />
     </header>
   );
 }
