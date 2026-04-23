@@ -122,6 +122,7 @@ export const translations = {
     negotiable: 'តម្លៃចរចារ',
     around: 'ចន្លោះ',
     buyingPrice: 'តម្លៃទិញ',
+    previewListing: 'ការមើលជាមុន',
   },
   en: {
     home: 'Home',
@@ -246,5 +247,7 @@ export const translations = {
     negotiable: 'Negotiable',
     around: 'Around',
     buyingPrice: 'Buying Price',
+    previewListing: 'Preview Listing',
+    postDemand: 'Post Demand',
   }
 };

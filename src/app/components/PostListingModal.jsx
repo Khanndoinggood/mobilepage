@@ -107,232 +107,252 @@ export function PostListingModal({ isOpen, onClose }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center sm:p-6 overflow-y-auto sm:overflow-hidden">
+      {/* Backdrop */}
       <div
         className="fixed inset-0 bg-green-950/40 backdrop-blur-sm transition-opacity"
         onClick={onClose}
       />
 
-      <div className="relative bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl w-full max-w-5xl overflow-hidden flex flex-col md:flex-row border border-white/20 animate-in fade-in zoom-in duration-300">
-        <div className="flex-1 p-6 sm:p-10 border-b md:border-b-0 md:border-r border-gray-100 flex flex-col h-full max-h-[85vh] overflow-y-auto custom-scrollbar">
-          <div className="flex flex-col gap-6 mb-8">
-            <div className="flex items-center justify-between">
-              <h2 className="text-3xl font-dangrek text-gray-900 border-l-4 border-green-600 pl-4">
-                {listingType === 'supply' ? t('postListing') : t('iWantToBuy')}
-              </h2>
-              <button
-                onClick={onClose}
-                className="p-2 hover:bg-gray-100 rounded-full transition-colors order-last md:hidden"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
+      {/* Main Content: Sheet for Mobile, Modal for Desktop */}
+      <div className="relative bg-white shadow-2xl w-full max-w-5xl h-[92vh] sm:h-[85vh] rounded-t-[32px] sm:rounded-3xl overflow-hidden flex flex-col md:flex-row border border-white/20 animate-in slide-in-from-bottom sm:zoom-in duration-300">
+        
+        {/* Mobile Drag Indicator */}
+        <div className="sm:hidden flex justify-center py-2 shrink-0">
+          <div className="w-12 h-1.5 bg-gray-200 rounded-full" />
+        </div>
 
-            <div className="flex p-1 bg-gray-100 rounded-2xl w-full max-w-sm">
-              <button
-                onClick={() => { setListingType('supply'); setImagePreviews([]); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition-all ${listingType === 'supply' ? 'bg-white text-green-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
-              >
-                <Leaf className="w-4 h-4" />
-                {t('iWantToSell')}
-              </button>
-              <button
-                onClick={() => { setListingType('demand'); setImagePreviews([]); }}
-                className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition-all ${listingType === 'demand' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
-              >
-                <Handshake className="w-4 h-4" />
-                {t('iWantToBuy')}
-              </button>
-            </div>
+        <div className="flex-1 flex flex-col h-full overflow-hidden">
+          {/* Sticky Header: Consistent on Desktop, Vital for Mobile */}
+          <div className="px-6 py-4 sm:p-8 border-b border-gray-100 flex items-center justify-between shrink-0">
+            <h2 className="text-2xl sm:text-3xl font-dangrek text-gray-900 border-l-4 border-green-600 pl-4">
+              {listingType === 'supply' ? t('postListing') : t('iWantToBuy')}
+            </h2>
+            <button
+              onClick={onClose}
+              className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+            >
+              <X className="w-6 h-6 text-gray-400" />
+            </button>
           </div>
 
-          <div className={`space-y-8 ${listingType === 'demand' ? 'md:space-y-10' : ''}`}>
-            {/* Step 1: Product Selection */}
-            <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-wider">
-                  1. {t('selectProduct')}
-                </label>
-                <div className="relative group w-full sm:w-72">
-                  <Search className={`absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 transition-colors ${listingType === 'demand' ? 'text-indigo-400 group-focus-within:text-indigo-600' : 'text-green-400 group-focus-within:text-green-600'}`} />
-                  <input
-                    type="text"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    placeholder={t('searchPlaceholder')}
-                    className={`w-full bg-white border-2 ${listingType === 'demand' ? 'border-indigo-100 focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/10' : 'border-green-100 focus:border-green-500/50 focus:ring-4 focus:ring-green-500/10'} px-11 py-3.5 rounded-2xl text-base outline-none transition-all shadow-sm font-battambang placeholder:text-gray-400`}
-                  />
-                  {searchTerm && (
-                    <button onClick={() => setSearchTerm('')} className="absolute right-4 top-1/2 -translate-y-1/2 p-2 hover:bg-gray-100 rounded-full transition-colors">
-                      <X className="w-4 h-4 text-gray-400 hover:text-red-500" />
-                    </button>
-                  )}
+          {/* Scrollable Form Body */}
+          <div className="flex-1 overflow-y-auto p-6 sm:p-10 custom-scrollbar">
+            <div className="max-w-3xl">
+              <div className="flex flex-col gap-6 mb-10">
+                <div className="flex p-1 bg-gray-100 rounded-2xl w-full max-w-sm">
+                  <button
+                    onClick={() => { setListingType('supply'); setImagePreviews([]); }}
+                    className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition-all ${listingType === 'supply' ? 'bg-white text-green-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+                  >
+                    <Leaf className="w-4 h-4" />
+                    {t('iWantToSell')}
+                  </button>
+                  <button
+                    onClick={() => { setListingType('demand'); setImagePreviews([]); }}
+                    className={`flex-1 flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-bold transition-all ${listingType === 'demand' ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-700'}`}
+                  >
+                    <Handshake className="w-4 h-4" />
+                    {t('iWantToBuy')}
+                  </button>
                 </div>
               </div>
 
-              {searchTerm.trim() !== '' ? (
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 animate-in slide-in-from-top-2 duration-300">
-                  {searchResults.map((p) => (
-                    <button
-                      key={p.id}
-                      onClick={() => { setSelectedProduct(p.id); setSearchTerm(''); }}
-                      className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${selectedProduct === p.id ? 'border-green-600 bg-green-50 shadow-sm' : 'border-gray-50 bg-gray-50 hover:border-gray-100'}`}
-                    >
-                      <div className={`w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm ${p.color}`}>
-                        <p.icon className="w-5 h-5" />
-                      </div>
-                      <span className="text-xs font-bold text-gray-700 font-battambang">{t(p.id)}</span>
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                  {POPULAR_PRODUCTS.map((product) => (
-                    <button
-                        key={product.id}
-                        onClick={() => setSelectedProduct(product.id)}
-                        className={`flex flex-col items-center gap-2 p-3 rounded-2xl border-2 transition-all active:scale-95 ${selectedProduct === product.id ? 'border-green-600 bg-green-50 shadow-sm ring-1 ring-green-600/20' : 'border-gray-50 bg-gray-50/50 hover:border-gray-100 hover:bg-gray-50'}`}
-                    >
-                        <div className={`w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm ${product.color}`}>
-                        <product.icon className="w-6 h-6" />
-                        </div>
-                        <span className={`text-[11px] font-bold font-battambang ${selectedProduct === product.id ? 'text-green-700' : 'text-gray-500'}`}>
-                        {t(product.id)}
-                        </span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Step 2: Photo (Supply Only) */}
-            {listingType === 'supply' && (
-              <div className="space-y-3">
-                <div className="min-h-[30px] flex items-center">
-                  <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-tight">
-                    2. {t('addPhoto')}
-                  </label>
-                </div>
-                
-                <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                  {imagePreviews.map((preview, index) => (
-                    <div key={index} className="relative aspect-square rounded-2xl overflow-hidden border border-gray-100 group/thumb shadow-sm animate-in zoom-in duration-300">
-                      <img src={preview} alt={`Upload ${index}`} className="w-full h-full object-cover" />
-                      <button onClick={() => removeImage(index)} className="absolute top-1 right-1 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center opacity-0 group-hover/thumb:opacity-100 transition-opacity shadow-lg active:scale-90">
-                        <X className="w-3 h-3" />
-                      </button>
+              <div className={`space-y-10`}>
+                {/* Step 1: Product Selection */}
+                <div className="space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-wider">
+                      1. {t('selectProduct')}
+                    </label>
+                    <div className="relative group w-full sm:w-72">
+                      <Search className={`absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 transition-colors ${listingType === 'demand' ? 'text-indigo-400 group-focus-within:text-indigo-600' : 'text-green-400 group-focus-within:text-green-600'}`} />
+                      <input
+                        type="text"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        placeholder={t('searchPlaceholder')}
+                        className={`w-full bg-gray-50 border-2 ${listingType === 'demand' ? 'border-transparent focus:border-indigo-500/50 focus:ring-4 focus:ring-indigo-500/10 focus:bg-white' : 'border-transparent focus:border-green-500/50 focus:ring-4 focus:ring-green-500/10 focus:bg-white'} px-11 py-3.5 rounded-2xl text-base outline-none transition-all font-battambang placeholder:text-gray-400`}
+                      />
                     </div>
-                  ))}
+                  </div>
 
-                  <div className="relative aspect-square group/upload">
-                    <input type="file" accept="image/*" multiple onChange={handleImageChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
-                    <div className="w-full h-full border-2 border-dashed border-gray-200 bg-gray-50 rounded-2xl flex flex-col items-center justify-center hover:border-green-500 hover:bg-green-50 transition-all group-hover/upload:scale-[1.02]">
-                      <Plus className="w-5 h-5 text-gray-400 group-hover/upload:text-green-600 mb-1" />
-                      <span className="text-[9px] font-bold text-gray-400 group-hover/upload:text-green-600 font-battambang uppercase tracking-widest">{t('addPhoto')}</span>
+                  {searchTerm.trim() !== '' ? (
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 animate-in slide-in-from-top-2 duration-300">
+                      {searchResults.map((p) => (
+                        <button
+                          key={p.id}
+                          onClick={() => { setSelectedProduct(p.id); setSearchTerm(''); }}
+                          className={`flex items-center gap-3 p-3 rounded-xl border transition-all ${selectedProduct === p.id ? 'border-green-600 bg-green-50 shadow-sm' : 'border-gray-50 bg-gray-50 hover:border-gray-100'}`}
+                        >
+                          <div className={`w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm ${p.color}`}>
+                            <p.icon className="w-5 h-5" />
+                          </div>
+                          <span className="text-xs font-bold text-gray-700 font-battambang">{t(p.id)}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                      {POPULAR_PRODUCTS.map((product) => (
+                        <button
+                            key={product.id}
+                            onClick={() => setSelectedProduct(product.id)}
+                            className={`flex flex-col items-center gap-2 p-3 rounded-2xl border-2 transition-all active:scale-95 ${selectedProduct === product.id ? 'border-green-600 bg-green-50 shadow-sm ring-1 ring-green-600/20' : 'border-gray-50 bg-gray-50/50 hover:border-gray-100 hover:bg-gray-50'}`}
+                        >
+                            <div className={`w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm ${product.color}`}>
+                            <product.icon className="w-6 h-6" />
+                            </div>
+                            <span className={`text-[11px] font-bold font-battambang ${selectedProduct === product.id ? 'text-green-700' : 'text-gray-500'}`}>
+                            {t(product.id)}
+                            </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Step 2: Photo (Supply Only) */}
+                {listingType === 'supply' && (
+                  <div className="space-y-4">
+                    <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-tight">
+                      2. {t('addPhoto')}
+                    </label>
+                    <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
+                      {imagePreviews.map((preview, index) => (
+                        <div key={index} className="relative aspect-square rounded-2xl overflow-hidden border border-gray-100 group shadow-sm animate-in zoom-in duration-300">
+                          <img src={preview} alt="" className="w-full h-full object-cover" />
+                          <button onClick={() => removeImage(index)} className="absolute top-1.5 right-1.5 w-6 h-6 bg-red-500 text-white rounded-full flex items-center justify-center shadow-lg active:scale-90">
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                      <div className="relative aspect-square">
+                        <input type="file" accept="image/*" multiple onChange={handleImageChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+                        <div className="w-full h-full border-2 border-dashed border-gray-200 bg-gray-50 rounded-2xl flex flex-col items-center justify-center hover:border-green-500 hover:bg-green-50 transition-all">
+                          <Plus className="w-6 h-6 text-gray-400 mb-1" />
+                          <span className="text-[10px] font-bold text-gray-400 font-battambang uppercase tracking-widest">{t('addPhoto')}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Step 3: Variety */}
+                <div className="space-y-4">
+                  <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-tight">
+                    {listingType === 'supply' ? '3.' : '2.'} {t('varietyLabel')}
+                  </label>
+                  <input
+                    type="text"
+                    value={variety}
+                    onChange={(e) => setVariety(e.target.value)}
+                    placeholder={t('varietyPlaceholder')}
+                    className="w-full h-[60px] bg-gray-50 border-2 border-transparent focus:border-green-500/50 focus:bg-white rounded-2xl px-6 outline-none focus:ring-4 focus:ring-green-500/10 transition-all text-lg font-medium font-battambang"
+                  />
+                </div>
+
+                {/* Price & Quantity Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-start">
+                  <div className="space-y-4">
+                    <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-tight">
+                      {listingType === 'supply' ? '4.' : '3.'} {listingType === 'supply' ? t('priceLabel') : t('buyingPrice')}
+                    </label>
+                    <div className="relative h-[60px]">
+                      <input
+                        type="number"
+                        value={price}
+                        onChange={(e) => setPrice(e.target.value)}
+                        placeholder={t('negotiable')}
+                        className={`w-full h-full bg-gray-50 border-2 border-transparent focus:bg-white rounded-2xl pl-6 pr-12 outline-none focus:ring-4 ${listingType === 'demand' ? 'focus:border-indigo-500/50 focus:ring-indigo-500/10 text-indigo-600' : 'focus:border-green-500/50 focus:ring-green-500/10 text-green-600'} transition-all text-xl font-black font-battambang`}
+                      />
+                      <span className="absolute right-6 top-1/2 -translate-y-1/2 text-gray-400 font-black text-xl">៛</span>
+                    </div>
+                  </div>
+                  <div className="space-y-4">
+                    <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-tight">
+                      {listingType === 'supply' ? '5.' : '4.'} {t('quantityLabel')}
+                    </label>
+                    <div className="relative h-[60px]">
+                      <input
+                        type="number"
+                        value={quantity}
+                        onChange={(e) => setQuantity(e.target.value)}
+                        placeholder="0"
+                        className="w-full h-full bg-gray-50 border-2 border-transparent focus:border-green-500/50 focus:ring-4 focus:ring-green-500/10 focus:bg-white rounded-2xl pl-6 pr-14 outline-none transition-all text-xl font-black font-battambang"
+                      />
+                      <span className="absolute right-6 top-1/2 -translate-y-1/2 text-gray-400 font-black italic text-sm">kg</span>
                     </div>
                   </div>
                 </div>
-              </div>
-            )}
 
-            {/* Variety Selection */}
-            <div className="space-y-3">
-              <div className="min-h-[30px] flex items-center">
-                <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-tight">
-                  {listingType === 'supply' ? '3.' : '2.'} {t('varietyLabel')}
-                </label>
-              </div>
-              <input
-                type="text"
-                value={variety}
-                onChange={(e) => setVariety(e.target.value)}
-                placeholder={t('varietyPlaceholder')}
-                disabled={!selectedProduct}
-                className="w-full h-[56px] bg-gray-50/50 border border-border rounded-xl px-5 outline-none focus:ring-2 focus:ring-green-500 transition-all text-base font-medium font-battambang disabled:opacity-50"
-              />
-            </div>
-
-            {/* Price & Quantity Grid */}
-            <div className="grid grid-cols-2 gap-6 items-start">
-              <div className="space-y-3">
-                <div className="min-h-[30px] flex items-center justify-between">
+                {/* Location Selection */}
+                <div className="space-y-4">
                   <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-tight">
-                    {listingType === 'supply' ? '4.' : '3.'} {listingType === 'supply' ? t('priceLabel') : t('buyingPrice')}
+                    {listingType === 'supply' ? '6.' : '5.'} {t('locationLabel')}
                   </label>
-                  <span className="text-[11px] font-normal lowercase opacity-40 font-battambang">({t('optional')})</span>
+                  <select 
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    className="w-full h-[60px] bg-gray-50 border-2 border-transparent focus:border-green-500/50 focus:bg-white rounded-2xl px-6 outline-none focus:ring-4 focus:ring-green-500/10 transition-all text-lg font-medium font-battambang appearance-none cursor-pointer"
+                  >
+                    {LOCATIONS.map((loc) => (
+                      <option key={loc} value={loc}>{t(loc)}</option>
+                    ))}
+                  </select>
                 </div>
-                <div className="relative h-[60px]">
-                  <input
-                    type="number"
-                    value={price}
-                    onChange={(e) => setPrice(e.target.value)}
-                    placeholder={t('negotiable')}
-                    className={`w-full h-full bg-gray-50/50 border border-border rounded-2xl pl-5 pr-12 py-3 outline-none focus:ring-2 placeholder:text-red-400/60 ${listingType === 'demand' ? 'focus:ring-indigo-500 text-indigo-600' : 'focus:ring-green-500 text-green-600'} transition-all text-lg font-black font-battambang`}
-                  />
-                  <span className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 font-black text-xl">៛</span>
-                </div>
-              </div>
-              <div className="space-y-3">
-                <div className="min-h-[30px] flex items-center">
+
+                {/* Description */}
+                <div className="space-y-4">
                   <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-tight">
-                    {listingType === 'supply' ? '5.' : '4.'} {t('quantityLabel')}
+                    {listingType === 'supply' ? '7.' : '6.'} {t('descriptionLabel')}
                   </label>
-                </div>
-                <div className="relative h-[60px]">
-                  <input
-                    type="number"
-                    value={quantity}
-                    onChange={(e) => setQuantity(e.target.value)}
-                    placeholder="0"
-                    className="w-full h-full bg-gray-50/50 border border-border rounded-2xl pl-5 pr-14 py-3 outline-none focus:ring-2 focus:ring-green-500 transition-all text-lg font-black font-battambang"
+                  <textarea
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder={t('descriptionPlaceholder')}
+                    rows={4}
+                    className="w-full bg-gray-50 border-2 border-transparent focus:border-green-500/50 focus:bg-white rounded-2xl px-6 py-4 outline-none focus:ring-4 focus:ring-green-500/10 transition-all text-lg font-medium font-battambang resize-none custom-scrollbar"
                   />
-                  <span className="absolute right-5 top-1/2 -translate-y-1/2 text-gray-400 font-black italic text-sm">kg</span>
+                </div>
+
+                {/* Final Review & Publish (Mobile Only) */}
+                <div className="md:hidden pt-2 pb-10 space-y-4">
+                  <div className="p-4 bg-gray-50 border border-gray-100 rounded-[32px] scale-95 origin-center">
+                    <ListingCard
+                      image={imagePreviews[0] || ''}
+                      category={selectedProduct || 'other'}
+                      variety={variety || '...'}
+                      price={price ? (Number(price) || 0).toLocaleString() : ''}
+                      unit="kg"
+                      quantityAvailable={(Number(quantity) || 0).toLocaleString()}
+                      location={location}
+                      postedTime="Just now"
+                      seller={{ name: 'You', role: 'farmer' }}
+                      featured={true}
+                      type={listingType}
+                    />
+                  </div>
+                  <button className={`w-full py-5 ${listingType === 'demand' ? 'bg-indigo-600 shadow-indigo-600/20' : 'bg-green-600 shadow-green-600/20'} text-white rounded-[24px] font-extrabold text-xl transition-all shadow-xl active:scale-[0.98] flex items-center justify-center gap-3`}>
+                    {listingType === 'supply' ? t('publish') : t('postDemand')}
+                    <ArrowRight className="w-6 h-6" />
+                  </button>
+                </div>
+
+                {/* Desktop Publisher (Preserved spacing) */}
+                <div className="hidden md:block pt-4">
+                  <button className={`w-full py-5 ${listingType === 'demand' ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-green-600 hover:bg-green-700'} text-white rounded-2xl font-extrabold text-xl transition-all shadow-xl active:scale-[0.98] flex items-center justify-center gap-3`}>
+                    {listingType === 'supply' ? t('publish') : t('postDemand')}
+                    <ArrowRight className="w-5 h-5" />
+                  </button>
                 </div>
               </div>
             </div>
-
-            {/* Location Selection */}
-            <div className="space-y-3">
-              <div className="min-h-[30px] flex items-center">
-                <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-tight">
-                  {listingType === 'supply' ? '6.' : '5.'} {t('locationLabel')}
-                </label>
-              </div>
-              <select 
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                className="w-full h-[56px] bg-gray-50/50 border border-border rounded-xl px-5 outline-none focus:ring-2 focus:ring-green-500 transition-all text-base font-medium font-battambang appearance-none cursor-pointer"
-              >
-                {LOCATIONS.map((loc) => (
-                  <option key={loc} value={loc}>{t(loc)}</option>
-                ))}
-              </select>
-            </div>
-
-            {/* Description */}
-            <div className="space-y-3">
-              <div className="min-h-[30px] flex items-center">
-                <label className="text-[17px] font-bold text-gray-700 font-battambang uppercase tracking-tight">
-                  {listingType === 'supply' ? '7.' : '6.'} {t('descriptionLabel')}
-                </label>
-              </div>
-              <textarea
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder={t('descriptionPlaceholder')}
-                rows={listingType === 'demand' ? 6 : 4}
-                className="w-full bg-gray-50/50 border border-border rounded-xl px-5 py-4 outline-none focus:ring-2 focus:ring-green-500 transition-all text-base font-medium font-battambang resize-none custom-scrollbar"
-              />
-            </div>
-
-            <button className={`w-full py-5 ${listingType === 'demand' ? 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-600/20' : 'bg-green-600 hover:bg-green-700 shadow-green-600/20'} text-white rounded-2xl font-extrabold text-xl transition-all shadow-xl active:scale-[0.98] mt-4 flex items-center justify-center gap-3`}>
-              {listingType === 'supply' ? t('publish') : t('postDemand')}
-              <ArrowRight className="w-5 h-5" />
-            </button>
           </div>
         </div>
 
-        <div className="w-full md:w-[400px] bg-gray-50/50 p-6 sm:p-10 flex flex-col items-center justify-center relative overflow-hidden">
+        {/* Desktop Preview Sidebar (Completely Hidden on Mobile) */}
+        <div className="hidden md:flex w-[420px] bg-gray-50/50 p-10 flex-col items-center justify-center relative overflow-hidden shrink-0 border-l border-gray-100">
           <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
             <svg width="100%" height="100%">
               <pattern id="pattern" width="40" height="40" patternUnits="userSpaceOnUse">
@@ -342,27 +362,21 @@ export function PostListingModal({ isOpen, onClose }) {
             </svg>
           </div>
 
-          <div className="relative z-10 w-full">
-            <div className="max-w-[320px] mx-auto perspective-1000 transform scale-90 sm:scale-100">
-              <ListingCard
-                image={imagePreviews[0] || ''}
-                category={selectedProduct || 'other'}
-                variety={variety || '...'}
-                price={price ? (Number(price) || 0).toLocaleString() : ''}
-                unit="kg"
-                quantityAvailable={(Number(quantity) || 0).toLocaleString()}
-                location={location}
-                postedTime="Just now"
-                seller={{ name: 'You', role: 'farmer' }}
-                featured={true}
-                type={listingType}
-              />
-            </div>
+          <div className="relative z-10 w-full max-w-[320px] perspective-1000">
+            <ListingCard
+              image={imagePreviews[0] || ''}
+              category={selectedProduct || 'other'}
+              variety={variety || '...'}
+              price={price ? (Number(price) || 0).toLocaleString() : ''}
+              unit="kg"
+              quantityAvailable={(Number(quantity) || 0).toLocaleString()}
+              location={location}
+              postedTime="Just now"
+              seller={{ name: 'You', role: 'farmer' }}
+              featured={true}
+              type={listingType}
+            />
           </div>
-
-          <button onClick={onClose} className="absolute top-6 right-6 p-2 hover:bg-gray-200 rounded-full transition-colors hidden md:block">
-            <X className="w-6 h-6 text-gray-400" />
-          </button>
         </div>
       </div>
     </div>

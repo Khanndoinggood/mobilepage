@@ -68,7 +68,7 @@ export function ListingCard({
         )}
 
         {/* Badge: Role or Demand Type */}
-        <div className={`absolute top-0 left-0 px-5 py-2 ${type === 'demand' ? 'bg-indigo-600 text-white' : (currentStyle.badge + ' ' + currentStyle.text)} rounded-br-2xl text-[14px] font-bold uppercase tracking-wider shadow-lg z-10 animate-in fade-in slide-in-from-top-2 duration-500`}>
+        <div className={`absolute top-0 left-0 px-5 py-2 ${type === 'demand' ? 'bg-indigo-600 text-white' : (currentStyle.badge + ' ' + currentStyle.text)} rounded-br-2xl text-[14px] font-bold uppercase shadow-lg z-10 animate-in fade-in slide-in-from-top-2 duration-500 font-battambang`}>
           {type === 'demand' ? t('buyer') : t(seller.role)}
         </div>
 
