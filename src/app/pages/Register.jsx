@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router';
-import { User, Mail, Lock, Phone, UserPlus, Leaf, Handshake, ShoppingCart, CheckCircle2, Facebook, Chrome as Google } from 'lucide-react';
+import { User, Mail, Lock, Phone, UserPlus, Leaf, Handshake, ShoppingCart, CheckCircle2, Facebook, Chrome as Google, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -19,13 +19,15 @@ export function Register() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col font-body">
-      <Header onOpenPostModal={() => setIsPostModalOpen(true)} />
+    <div className="min-h-screen bg-white sm:bg-gray-50 flex flex-col font-body">
+      <div className="hidden sm:block">
+        <Header onOpenPostModal={() => setIsPostModalOpen(true)} />
+      </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 relative flex items-center justify-center p-4 lg:p-8 overflow-hidden">
-        {/* Consistent Marketplace Background */}
-        <div className="absolute inset-0 bg-gray-50">
+      <div className="flex-1 relative flex items-center justify-center sm:p-4 lg:p-8 overflow-hidden">
+        {/* Consistent Marketplace Background - Hidden on mobile */}
+        <div className="absolute inset-0 bg-gray-50 hidden sm:block">
           <img 
             src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=2000" 
             className="w-full h-full object-cover opacity-10 blur-[2px]" 
@@ -34,10 +36,10 @@ export function Register() {
           <div className="absolute inset-0 bg-gradient-to-tr from-gray-50/90 via-gray-50/60 to-transparent"></div>
         </div>
 
-        <div className="w-full max-w-5xl relative z-10 py-12">
-          <div className="bg-white/80 backdrop-blur-2xl rounded-[3rem] shadow-2xl shadow-green-900/10 border border-white/50 overflow-hidden flex flex-col lg:flex-row">
-            {/* Left Side: Role Selection (Integrated with Card Highlights aesthetic) */}
-            <div className="lg:w-[42%] bg-gray-50/50 p-8 lg:p-14 border-b lg:border-b-0 lg:border-r border-gray-100">
+        <div className="w-full lg:max-w-5xl relative z-10 sm:py-12">
+          <div className="bg-white sm:backdrop-blur-2xl sm:rounded-[3rem] sm:shadow-2xl sm:shadow-green-900/10 sm:border sm:border-white/50 overflow-hidden flex flex-col lg:flex-row h-screen sm:h-auto overflow-y-auto">
+            {/* Left Side: Role Selection (Desktop Only) */}
+            <div className="hidden lg:block lg:w-[42%] bg-gray-50/50 p-8 lg:p-14 border-b lg:border-b-0 lg:border-r border-gray-100">
               <div className="mb-10 text-center lg:text-left">
                 <div className="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center mb-6 border-2 border-green-100 shadow-inner group-hover:scale-110 transition-transform">
                   <Leaf className="w-8 h-8 text-green-600" />
@@ -76,8 +78,17 @@ export function Register() {
             </div>
 
             {/* Right Side: Registration Form */}
-            <div className="flex-1 p-8 lg:p-14 bg-white/40">
-              <div className="mb-10">
+            <div className="flex-1 p-6 sm:p-14 bg-white sm:bg-white/40">
+              
+              {/* Back to Home Navigation - Mobile Only */}
+              <div className="sm:hidden mb-8">
+                <Link to="/" className="inline-flex items-center gap-2 text-gray-500 font-bold hover:text-green-600 transition-colors">
+                  <ArrowLeft className="w-5 h-5" />
+                  <span className="designer-footer-text">{t('home')}</span>
+                </Link>
+              </div>
+
+              <div className="mb-10 text-center sm:text-left">
                 <h2 className="designer-heading text-gray-900 mb-2">{t('create_account')}</h2>
                 <p className="text-gray-500 font-medium">{t('fill_details')}</p>
               </div>
@@ -123,6 +134,28 @@ export function Register() {
                   </div>
                 </div>
 
+                {/* Mobile-Only Role Selection */}
+                <div className="lg:hidden sm:col-span-2 pt-4">
+                  <p className="designer-label text-gray-400 pl-1 mb-4">{t('select_your_role')}</p>
+                  <div className="grid grid-cols-3 gap-3">
+                    {roles.map((r) => (
+                      <button
+                        key={r.id}
+                        type="button"
+                        onClick={() => setRole(r.id)}
+                        className={`flex flex-col items-center gap-2 p-3 rounded-2xl border-2 transition-all active:scale-95 ${role === r.id ? 'border-green-600 bg-green-50 shadow-sm' : 'border-gray-50 bg-gray-50/50 hover:border-gray-100 hover:bg-gray-50'}`}
+                      >
+                        <div className={`w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm ${r.color}`}>
+                          <r.icon className="w-5 h-5" />
+                        </div>
+                        <span className={`text-[11px] font-black uppercase tracking-tight text-center ${role === r.id ? 'text-green-700' : 'text-gray-500'}`}>
+                          {t(r.id)}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
                 <div className="sm:col-span-2 pt-6">
                   <button className="w-full bg-green-600 hover:bg-green-700 text-white font-black py-5 rounded-2xl shadow-xl shadow-green-900/20 transition-all active:scale-[0.98] text-xl flex items-center justify-center gap-3">
                     <UserPlus className="w-6 h-6" />
@@ -159,7 +192,9 @@ export function Register() {
           </div>
         </div>
       </div>
-      <Footer />
+      <div className="hidden sm:block">
+        <Footer />
+      </div>
 
       <PostListingModal 
         isOpen={isPostModalOpen} 

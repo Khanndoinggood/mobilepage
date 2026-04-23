@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router';
-import { Lock, Mail, Facebook, Chrome as Google, Leaf } from 'lucide-react';
+import { Lock, Mail, Facebook, Chrome as Google, Leaf, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
@@ -14,13 +14,15 @@ export function Login() {
   const [isPostModalOpen, setIsPostModalOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col font-body">
-      <Header onOpenPostModal={() => setIsPostModalOpen(true)} />
+    <div className="min-h-screen bg-white sm:bg-gray-50 flex flex-col font-body">
+      <div className="hidden sm:block">
+        <Header onOpenPostModal={() => setIsPostModalOpen(true)} />
+      </div>
       
       {/* Main Content Area */}
-      <div className="flex-1 relative flex items-center justify-center p-4 overflow-hidden">
+      <div className="flex-1 relative flex items-center justify-center sm:p-4 overflow-hidden">
         {/* Brand-Inspired Background */}
-        <div className="absolute inset-0 bg-gray-50">
+        <div className="absolute inset-0 bg-gray-50 hidden sm:block">
           <img 
             src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=2000" 
             className="w-full h-full object-cover opacity-20" 
@@ -29,8 +31,16 @@ export function Login() {
           <div className="absolute inset-0 bg-gradient-to-b from-gray-50/50 via-gray-50/80 to-gray-50"></div>
         </div>
 
-        <div className="w-full max-w-lg relative z-10 py-12">
-          <div className="bg-white/70 backdrop-blur-xl rounded-[2.5rem] p-10 shadow-2xl shadow-green-900/10 border border-white/50 relative overflow-hidden">
+        <div className="w-full sm:max-w-lg relative z-10 sm:py-12">
+          <div className="bg-white sm:bg-white/70 sm:backdrop-blur-xl sm:rounded-[2.5rem] p-6 sm:p-10 sm:shadow-2xl sm:shadow-green-900/10 sm:border sm:border-white/50 relative overflow-hidden h-screen sm:h-auto overflow-y-auto">
+            
+            {/* Back to Home Navigation - Mobile Only */}
+            <div className="sm:hidden mb-8">
+              <Link to="/" className="inline-flex items-center gap-2 text-gray-500 font-bold hover:text-green-600 transition-colors">
+                <ArrowLeft className="w-5 h-5" />
+                <span className="designer-footer-text">{t('home')}</span>
+              </Link>
+            </div>
             {/* Subtle Accent pattern */}
             <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
 
@@ -106,7 +116,9 @@ export function Login() {
           </div>
         </div>
       </div>
-      <Footer />
+      <div className="hidden sm:block">
+        <Footer />
+      </div>
 
       <PostListingModal 
         isOpen={isPostModalOpen} 
