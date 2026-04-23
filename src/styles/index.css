@@ -21,3 +21,37 @@
     @apply font-body bg-background text-foreground antialiased transition-colors duration-300;
   }
 }
+
+@layer components {
+  .designer-label {
+    @apply text-sm font-bold text-gray-600 tracking-normal pl-1;
+  }
+
+  .lang-en .designer-label {
+    @apply text-[11px] font-black uppercase tracking-widest text-gray-400;
+  }
+
+  .designer-heading {
+    @apply text-3xl font-bold tracking-normal;
+  }
+
+  .lang-en .designer-heading {
+    @apply text-[32px] font-black uppercase tracking-tight;
+  }
+
+  .designer-footer-text {
+    @apply text-sm font-bold text-gray-500;
+  }
+
+  .lang-en .designer-footer-text {
+    @apply text-[11px] font-black uppercase tracking-widest text-gray-400;
+  }
+
+  .designer-role-title {
+    @apply text-lg font-heading;
+  }
+
+  .lang-en .designer-role-title {
+    @apply text-[11px] font-black uppercase tracking-[0.1em];
+  }
+}
