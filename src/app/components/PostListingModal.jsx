@@ -72,7 +72,10 @@ export function PostListingModal({ isOpen, onClose }) {
 
   const handleImageChange = (e) => {
     const files = Array.from(e.target.files || []);
-    files.forEach(file => {
+    const remainingSlots = 6 - imagePreviews.length;
+    if (remainingSlots <= 0) return;
+
+    files.slice(0, remainingSlots).forEach(file => {
       const reader = new FileReader();
       reader.onloadend = () => {
         setImagePreviews(prev => [...prev, reader.result]);
@@ -215,9 +218,14 @@ export function PostListingModal({ isOpen, onClose }) {
                 {/* Step 2: Photo (Supply Only) */}
                 {listingType === 'supply' && (
                   <div className="flex flex-col gap-[10px]">
-                    <label className="text-[17px] font-bold text-gray-700 font-body uppercase tracking-tight">
-                      2. {t('addPhoto')}
-                    </label>
+                    <div className="flex items-center justify-between">
+                      <label className="text-[17px] font-bold text-gray-700 font-body uppercase tracking-tight">
+                        2. {t('addPhoto')}
+                      </label>
+                      <span className={`text-xs font-black p-1.5 rounded-lg ${imagePreviews.length >= 6 ? 'bg-red-50 text-red-500' : 'bg-green-50 text-green-600'}`}>
+                        {imagePreviews.length} / 6
+                      </span>
+                    </div>
                     <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
                       {imagePreviews.map((preview, index) => (
                         <div key={index} className="relative aspect-square rounded-2xl overflow-hidden border border-gray-100 group shadow-sm animate-in zoom-in duration-300">
@@ -227,13 +235,15 @@ export function PostListingModal({ isOpen, onClose }) {
                           </button>
                         </div>
                       ))}
-                      <div className="relative aspect-square">
-                        <input type="file" accept="image/*" multiple onChange={handleImageChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
-                        <div className="w-full h-full border-2 border-dashed border-gray-200 bg-gray-50 rounded-2xl flex flex-col items-center justify-center hover:border-green-500 hover:bg-green-50 transition-all">
-                          <Plus className="w-6 h-6 text-gray-400 mb-1" />
-                          <span className="text-[10px] font-bold text-gray-400 font-body uppercase tracking-widest">{t('addPhoto')}</span>
+                      {imagePreviews.length < 6 && (
+                        <div className="relative aspect-square">
+                          <input type="file" accept="image/*" multiple onChange={handleImageChange} className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10" />
+                          <div className="w-full h-full border-2 border-dashed border-gray-200 bg-gray-50 rounded-2xl flex flex-col items-center justify-center hover:border-green-500 hover:bg-green-50 transition-all">
+                            <Plus className="w-6 h-6 text-gray-400 mb-1" />
+                            <span className="text-[10px] font-bold text-gray-400 font-body uppercase tracking-widest">{t('addPhoto')}</span>
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                   </div>
                 )}
