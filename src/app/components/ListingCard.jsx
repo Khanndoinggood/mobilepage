@@ -56,7 +56,7 @@ export function ListingCard({
             {type === 'demand' ? (
               <>
                 <Handshake className="w-32 h-32 mb-4 opacity-90 drop-shadow-2xl" />
-                <span className="text-3xl font-dangrek uppercase tracking-[0.2em] text-white drop-shadow-md">{t('buyer')}</span>
+                <span className="text-3xl font-heading uppercase tracking-[0.2em] text-white drop-shadow-md">{t('buyer')}</span>
               </>
             ) : (
               <>
@@ -68,7 +68,7 @@ export function ListingCard({
         )}
 
         {/* Badge: Role or Demand Type */}
-        <div className={`absolute top-0 left-0 px-5 py-2 ${type === 'demand' ? 'bg-indigo-600 text-white' : (currentStyle.badge + ' ' + currentStyle.text)} rounded-br-2xl text-[14px] font-bold uppercase shadow-lg z-10 animate-in fade-in slide-in-from-top-2 duration-500 font-battambang`}>
+        <div className={`absolute top-0 left-0 px-5 py-2 ${type === 'demand' ? 'bg-indigo-600 text-white' : (currentStyle.badge + ' ' + currentStyle.text)} rounded-br-2xl text-[14px] font-bold uppercase shadow-lg z-10 animate-in fade-in slide-in-from-top-2 duration-500 font-body`}>
           {type === 'demand' ? t('buyer') : t(seller.role)}
         </div>
 
@@ -81,9 +81,9 @@ export function ListingCard({
       {/* Content Section */}
       <div className="p-5 flex-1 flex flex-col">
         {/* Title: Category — Variety */}
-        <h3 className="text-xl font-battambang font-bold text-gray-900 mb-2 truncate">
+        <h3 className="text-xl font-body font-bold text-gray-900 mb-2 truncate">
           {t(category)}
-          <span className="mx-2 text-gray-300 font-battambang">—</span>
+          <span className="mx-2 text-gray-300 font-body">—</span>
           {variety}
         </h3>
 
@@ -91,19 +91,19 @@ export function ListingCard({
         <div className="flex items-center gap-1.5 mb-6">
           {!price || price === '0' || price === 'negotiable' ? (
             <div className={`px-4 py-1.5 rounded-xl border-2 font-black transition-all ${type === 'demand' ? 'bg-indigo-50 border-indigo-100 text-indigo-700' : 'bg-green-50 border-green-100 text-green-700'}`}>
-              <span className="text-lg font-battambang">
+              <span className="text-lg font-body">
                 {t('negotiable')}
               </span>
             </div>
           ) : (
             <div className="flex items-baseline gap-1">
               {type === 'demand' && (
-                <span className="text-gray-400 text-sm font-bold mr-1 font-battambang">{t('around')}</span>
+                <span className="text-gray-400 text-sm font-bold mr-1 font-body">{t('around')}</span>
               )}
-              <span className={`text-2xl font-black font-battambang tracking-tight leading-none ${type === 'demand' ? 'text-indigo-600' : 'text-green-600'}`}>
+              <span className={`text-2xl font-black font-body tracking-tight leading-none ${type === 'demand' ? 'text-indigo-600' : 'text-green-600'}`}>
                 {price}
               </span>
-              <span className="text-gray-400 text-base font-battambang font-medium">/ {unit}</span>
+              <span className="text-gray-400 text-base font-body font-medium">/ {unit}</span>
             </div>
           )}
         </div>
@@ -113,7 +113,7 @@ export function ListingCard({
           {/* Quantity Box */}
           <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-gray-50 border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
             <Package className="w-5 h-5 text-gray-500 mb-1.5" />
-            <span className="text-[13px] font-battambang font-bold text-gray-600 tracking-tight leading-none text-center">
+            <span className="text-[13px] font-body font-bold text-gray-600 tracking-tight leading-none text-center">
               {quantityAvailable} {unit}
             </span>
           </div>
@@ -121,7 +121,7 @@ export function ListingCard({
           {/* Location Box */}
           <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-gray-50 border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
             <MapPin className="w-5 h-5 text-gray-500 mb-1.5" />
-            <span className="text-[13px] font-battambang font-bold text-gray-600 tracking-tight leading-none text-center">
+            <span className="text-[13px] font-body font-bold text-gray-600 tracking-tight leading-none text-center">
               {t(location)}
             </span>
           </div>
@@ -129,7 +129,7 @@ export function ListingCard({
           {/* Time Box */}
           <div className="flex flex-col items-center justify-center p-3 rounded-2xl bg-gray-50 border border-gray-100 shadow-sm transition-transform hover:scale-[1.02]">
             <Clock className="w-5 h-5 text-gray-500 mb-1.5" />
-            <span className="text-[13px] font-battambang font-bold text-gray-600 tracking-tight leading-none text-center">
+            <span className="text-[13px] font-body font-bold text-gray-600 tracking-tight leading-none text-center">
               {postedTime}
             </span>
           </div>

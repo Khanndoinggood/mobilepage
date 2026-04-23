@@ -15,7 +15,7 @@ export function Register() {
   ];
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-4 lg:p-8 font-battambang overflow-hidden">
+    <div className="min-h-screen relative flex items-center justify-center p-4 lg:p-8 font-body overflow-hidden">
       {/* Consistent Marketplace Background */}
       <div className="absolute inset-0 bg-gray-50">
         <img 
@@ -39,7 +39,7 @@ export function Register() {
         <div className="bg-white/80 backdrop-blur-2xl rounded-[3rem] shadow-2xl shadow-green-900/10 border border-white/50 overflow-hidden flex flex-col lg:flex-row">
           {/* Left Side: Role Selection (Integrated with Card Highlights aesthetic) */}
           <div className="lg:w-[42%] bg-gray-50/50 p-8 lg:p-14 border-b lg:border-b-0 lg:border-r border-gray-100">
-            <h1 className="text-5xl font-dangrek text-green-600 mb-4 leading-tight">BaiTorng</h1>
+            <h1 className="text-5xl font-heading text-green-600 mb-4 leading-tight">BaiTorng</h1>
             <p className="text-gray-500 mb-12 text-[15px] leading-relaxed font-medium">
               {t('register_mission') || 'Join Cambodia\'s leading marketplace for agricultural trade and growth.'}
             </p>

@@ -7,12 +7,12 @@ export function Header({ onOpenPostModal }) {
   const { t, language, setLanguage } = useLanguage();
 
   return (
-    <header className="bg-white border-b border-border sticky top-0 z-50 font-battambang">
+    <header className="bg-white border-b border-border sticky top-0 z-50 font-body">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center gap-8">
             <div className="flex items-center">
-              <Link to="/" className="text-green-600 font-battambang font-black text-2xl">BaiTorng</Link>
+              <Link to="/" className="text-green-600 font-heading font-black text-2xl">BaiTorng</Link>
             </div>
           </div>
 

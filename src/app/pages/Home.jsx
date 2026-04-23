@@ -147,9 +147,9 @@ export function Home() {
       <CategoryNav />
       <MobileBottomNav onOpenPostModal={() => setIsPostModalOpen(true)} />
 
-      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 font-battambang">
+      <main className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 font-body">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl sm:text-3xl font-dangrek text-gray-900">{t('featuredProducts')}</h2>
+          <h2 className="text-2xl sm:text-3xl font-heading text-gray-900">{t('featuredProducts')}</h2>
           <a href="#" className="text-green-600 hover:underline font-bold text-sm">{t('viewAll')}</a>
         </div>
 
@@ -160,7 +160,7 @@ export function Home() {
         </div>
 
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl sm:text-3xl font-dangrek text-gray-900">{t('freshArrivals')}</h2>
+          <h2 className="text-2xl sm:text-3xl font-heading text-gray-900">{t('freshArrivals')}</h2>
           <a href="#" className="text-green-600 hover:underline font-bold text-sm">{t('viewAll')}</a>
         </div>
 

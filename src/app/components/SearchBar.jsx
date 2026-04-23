@@ -28,7 +28,7 @@ export function SearchBar() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-white text-3xl sm:text-5xl font-dangrek text-center mb-8 drop-shadow-lg leading-tight px-4">
+        <h2 className="text-white text-3xl sm:text-5xl font-heading text-center mb-8 drop-shadow-lg leading-tight px-4">
           {t('heroTitle')}
         </h2>
         

@@ -10,7 +10,7 @@ export function Login() {
   const [password, setPassword] = useState('');
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center p-4 font-battambang overflow-hidden">
+    <div className="min-h-screen relative flex items-center justify-center p-4 font-body overflow-hidden">
       {/* Brand-Inspired Background */}
       <div className="absolute inset-0 bg-gray-50">
         <img 
@@ -36,7 +36,7 @@ export function Login() {
           <div className="absolute top-0 right-0 w-32 h-32 bg-green-500/5 rounded-full -mr-16 -mt-16 blur-2xl"></div>
 
           <div className="text-center mb-10">
-            <h1 className="text-5xl font-dangrek text-green-600 mb-2 leading-tight">BaiTorng</h1>
+            <h1 className="text-5xl font-heading text-green-600 mb-2 leading-tight">BaiTorng</h1>
             <p className="text-gray-500 font-medium">{t('login_welcome_back') || 'Welcome back to your national marketplace.'}</p>
           </div>
 
