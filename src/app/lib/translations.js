@@ -123,6 +123,7 @@ export const translations = {
     around: 'ចន្លោះ',
     buyingPrice: 'តម្លៃទិញ',
     previewListing: 'ការមើលជាមុន',
+    selectLocation: 'ជ្រើសរើសទីតាំង',
   },
   en: {
     home: 'Home',
@@ -249,5 +250,6 @@ export const translations = {
     buyingPrice: 'Buying Price',
     previewListing: 'Preview Listing',
     postDemand: 'Post Demand',
+    selectLocation: 'Select Location',
   }
 };

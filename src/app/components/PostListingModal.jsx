@@ -67,7 +67,7 @@ export function PostListingModal({ isOpen, onClose }) {
   const [price, setPrice] = useState('');
   const [quantity, setQuantity] = useState('');
   const [description, setDescription] = useState('');
-  const [location, setLocation] = useState('phnomPenh');
+  const [location, setLocation] = useState('');
   const [listingType, setListingType] = useState('supply');
 
   const handleImageChange = (e) => {
@@ -296,6 +296,7 @@ export function PostListingModal({ isOpen, onClose }) {
                     onChange={(e) => setLocation(e.target.value)}
                     className="w-full h-[60px] bg-gray-50 border-2 border-transparent focus:border-green-500/50 focus:bg-white rounded-2xl px-6 outline-none focus:ring-4 focus:ring-green-500/10 transition-all text-lg font-medium font-battambang appearance-none cursor-pointer"
                   >
+                    <option value="" disabled>{t('selectLocation')}</option>
                     {LOCATIONS.map((loc) => (
                       <option key={loc} value={loc}>{t(loc)}</option>
                     ))}
